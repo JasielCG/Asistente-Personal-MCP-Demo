@@ -1,0 +1,42 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: asistente_test
+          POSTGRES_USER: asistente_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U asistente_test -d asistente_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Ejecutar pruebas con PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://asistente_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/asistente_test
+        run: python -m pytest -q
+      - name: Validar imagen
+        run: docker build -t asistente-personal:ci .

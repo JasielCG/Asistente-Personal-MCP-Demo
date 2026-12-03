@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autorizar ChatGPT</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/oauth.js"></script>
+</head>
+<body>
+  <main>
+    <section class="panel login" id="oauth" data-transaction="$transaction">
+      <h1>Autorizar ChatGPT</h1>
+      <p>$scope</p>
+      <p id="oauth-error" role="alert"></p>
+      <form class="form" id="oauth-login" method="post" action="/auth/login" hidden>
+        <label>Usuario <input name="username" required autocomplete="username"></label>
+        <label>Contraseña <input name="password" type="password" required autocomplete="current-password"></label>
+        <button type="submit">Iniciar sesión</button>
+      </form>
+      <div class="actions" id="oauth-consent" hidden>
+        <button type="button" id="oauth-allow">Autorizar acceso</button>
+        <button type="button" id="oauth-deny" class="secondary">Denegar</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

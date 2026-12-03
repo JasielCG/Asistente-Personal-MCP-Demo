@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182a26">
+  <title>Asistente Personal</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/portal.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="#inicio">Asistente Personal</a>
+      <nav id="navigation" aria-label="Navegación principal" hidden>
+        <a href="#inicio">Resumen</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#recurrentes">Recurrentes</a>
+        <a href="#conexiones">Conexiones MCP</a>
+        <button id="logout" type="button" class="quiet">Salir</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p id="notice" role="alert" hidden></p>
+    <section id="view" aria-labelledby="page-title">
+      <p role="status">Cargando…</p>
+    </section>
+  </main>
+  <noscript>Activa JavaScript para usar el portal.</noscript>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+.envrc
+secrets/
+.pgpass
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Bases de datos y respaldos locales
+*.sqlite*
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.dump
+*.backup
+*.bak
+*.sql
+*.sql.gz
+backups/
+pgdata/
+
+# Entorno Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
