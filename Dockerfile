@@ -11,9 +11,9 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && groupadd --system asistente \
     && useradd --system --gid asistente --no-create-home asistente
 
-COPY app ./app
-COPY alembic ./alembic
-COPY alembic.ini ./
+COPY --chown=asistente:asistente app ./app
+COPY --chown=asistente:asistente alembic ./alembic
+COPY --chown=asistente:asistente alembic.ini ./
 
 USER asistente
 
